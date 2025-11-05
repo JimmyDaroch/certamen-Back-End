@@ -1,0 +1,65 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Contacto{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="text-center text-success mb-4">Contáctanos</h2>
+    <p class="text-center text-muted mb-4">Completa el formulario y nos pondremos en contacto contigo.</p>
+    
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="id_nombre" class="form-label">Nombre*</label>
+                            <input type="text" name="nombre" class="form-control" id="id_nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_email" class="form-label">Correo electrónico*</label>
+                            <input type="email" name="email" class="form-control" id="id_email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_asunto" class="form-label">Asunto*</label>
+                            <input type="text" name="asunto" class="form-control" id="id_asunto" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_mensaje" class="form-label">Mensaje*</label>
+                            <textarea name="mensaje" class="form-control" id="id_mensaje" rows="4" required></textarea>
+                        </div>
+                        <div class="text-center mt-3">
+                            <!-- Botón circular de envío (estilo decorativo) -->
+                            <button type="submit" class="circle-submit me-2" aria-label="Enviar mensaje">
+                                <i class="fas fa-play" aria-hidden="true"></i>
+                                <span class="visually-hidden">Enviar mensaje</span>
+                            </button>
+                            <!-- Botón rectangular visible para asegurar envío -->
+                            <button type="submit" class="btn btn-dark btn-lg" aria-label="Enviar mensaje">
+                                <i class="fas fa-paper-plane me-2"></i>Enviar Mensaje
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h4 class="card-title text-success"><i class="fas fa-map-marker-alt"></i> Ubicación</h4>
+                    <p class="mb-2">Manuel Rodríguez 451, Chiguayante</p>
+                    
+                    <h4 class="card-title text-success mt-4"><i class="fas fa-clock"></i> Horario</h4>
+                    <p class="mb-2">Lunes a Sábado: 9:00 - 20:00</p>
+                    
+                    <h4 class="card-title text-success mt-4"><i class="fas fa-phone"></i> Teléfono</h4>
+                    <p class="mb-2">(41) 298 7556</p>
+                    
+                    <h4 class="card-title text-success mt-4"><i class="fas fa-truck"></i> Delivery</h4>
+                    <p class="mb-0">Servicio de reparto a domicilio disponible</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

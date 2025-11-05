@@ -1,0 +1,69 @@
+{% extends 'core/base.html' %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'core/css/home.css' %}">
+
+<div id="carouselSapofrut" class="carousel slide carousel-fade" data-bs-ride="false">
+    <div class="carousel-inner">
+        <!-- Slide 1: Imagen del Sapo (Bienvenida) -->
+        <div class="carousel-item active">
+            <img src="https://copilot.microsoft.com/th/id/BCO.f5436874-5de0-48ef-8263-f2b1baf0a024.png" class="d-block w-100" alt="Sapofrut Bienvenida">
+            <div class="carousel-overlay">
+                <div class="carousel-caption-custom animated-card">
+                    <div class="card-emoji">🐸</div>
+                    <h1>Bienvenido a Sapofrut</h1>
+                    <p class="lead">Tu supermercado local en Chiguayante desde 1999</p>
+                    <p class="muted">Productos frescos, atención cercana y calidad garantizada</p>
+                    <a href="{% url 'core:q_somos' %}" class="btn btn-carousel">Conoce Nuestra Historia</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Productos Frescos -->
+        <div class="carousel-item">
+            <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=1200&h=600&fit=crop" class="d-block w-100" alt="Frutas y Verduras Frescas">
+            <div class="carousel-overlay">
+                <div class="carousel-caption-custom animated-card">
+                    <div class="card-emoji">🍎</div>
+                    <h1>Productos Frescos</h1>
+                    <p class="lead">Frutas y verduras de productores locales del Biobío</p>
+                    <p class="muted">Calidad, frescura y el mejor precio para tu familia</p>
+                    <a href="{% url 'core:galeria' %}" class="btn btn-carousel">Ver Ofertas del Mes</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Contacto y Ubicación -->
+        <div class="carousel-item">
+            <img src="https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=1200&h=600&fit=crop" class="d-block w-100" alt="Supermercado Local">
+            <div class="carousel-overlay">
+                <div class="carousel-caption-custom animated-card">
+                    <div class="card-emoji">📍</div>
+                    <h1>Visítanos</h1>
+                    <p class="lead"><strong>Manuel Rodríguez 451, Chiguayante</strong></p>
+                    <p class="muted">
+                        🕒 Lunes a Sábado: 9:00 - 20:00<br>
+                        📞 (41) 298 7556<br>
+                        🚚 Reparto a domicilio disponible
+                    </p>
+                    <a href="{% url 'core:faq' %}" class="btn btn-carousel">Preguntas Frecuentes</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botones de control -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselSapofrut" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselSapofrut" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

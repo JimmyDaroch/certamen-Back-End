@@ -1,0 +1,96 @@
+/* Estilos para las tarjetas de productos */
+.card-producto {
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card-producto:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(40, 167, 69, 0.3) !important;
+}
+
+.card-producto .card-img-top {
+    transition: transform 0.3s ease;
+}
+
+.card-producto:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+/* Badge de precio */
+.badge {
+    padding: 8px 15px;
+    border-radius: 8px;
+}
+
+/* Estilos para la paginación */
+.pagination {
+    margin-top: 2rem;
+}
+
+.pagination .page-link {
+    color: #28a745;
+    border-radius: 8px;
+    margin: 0 5px;
+    padding: 10px 15px;
+    font-weight: 500;
+    border: 1px solid #28a745;
+    transition: all 0.3s ease;
+}
+
+.pagination .page-link:hover {
+    background-color: #28a745;
+    color: white !important;
+    border-color: #28a745;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: white;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+/* Información de paginación */
+.info-paginacion {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #6c757d;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .pagination .page-link {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+    
+    .card-producto {
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* Animación de entrada */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-producto {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Títulos */
+h2.text-success {
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}

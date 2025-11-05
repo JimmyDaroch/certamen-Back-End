@@ -1,0 +1,93 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+.banner {
+    background: #007BFF;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 28px;
+    flex-shrink: 0;
+}
+/* ... y así con el resto */
+.banner {
+    background-image: url("{% static 'core/img/banner_fondo.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    padding: 40px;
+    text-align: center;
+    font-size: 32px;
+    flex-shrink: 0;
+}
+.banner img {
+    max-width: 180px;
+    margin-bottom: 10px;
+}
+
+.banner h1 {
+    font-size: 36px;
+    margin-top: 0;
+}
+
+.banner p {
+    font-size: 18px;
+    margin-bottom: 0;
+}
+
+/* Estilos para el botón circular de envío en la página de contacto */
+.circle-submit {
+    background: #000000; /* botón negro para máxima visibilidad */
+    color: #fff;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.06);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    transition: transform 120ms ease, box-shadow 120ms ease;
+    cursor: pointer;
+    z-index: 2;
+}
+.circle-submit:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+}
+.circle-submit:active {
+    transform: translateY(0);
+}
+.circle-submit:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(0,0,0,0.08), 0 12px 26px rgba(0,0,0,0.32);
+}
+.circle-submit i { /* icono blanco */
+    color: #fff;
+}
+.visually-hidden {
+    position: absolute !important;
+    height: 1px; width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap; /* added line */
+}
+
+/* Figcaption / pie de foto para Quiénes Somos */
+.figure-caption {
+    max-width: 320px;
+    display: block;
+    text-align: center;
+    color: #6c757d; /* muted */
+    font-size: 0.95rem;
+}
+
+
