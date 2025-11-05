@@ -1,6 +1,6 @@
-# productos/models.py
 from django.db import models
 from django.utils.text import slugify
+
 
 class Categoria(models.Model):
     nombre = models.CharField(max_length=120)
@@ -8,17 +8,16 @@ class Categoria(models.Model):
 
     class Meta:
         verbose_name = 'Categoría'
-        verbose_name_plural = 'Categorías'
+    verbose_name_plural = 'Categorías'
 
     def __str__(self):
         return self.nombre
 
 
 class Proveedor(models.Model):
-    nombre = models.CharField(max_length=120)
-    contacto = models.CharField(max_length=120, blank=True)
-    email = models.EmailField(blank=True)
-    telefono = models.CharField(max_length=30, blank=True)
+    nombre = models.CharField(max_length=150)
+    contacto = models.CharField(max_length=150, blank=True)
+    email = models.EmailField(blank=True, null=True)  # ← clave: crea la columna que falta
 
     class Meta:
         verbose_name = 'Proveedor'
@@ -31,31 +30,35 @@ class Proveedor(models.Model):
 class Producto(models.Model):
     nombre = models.CharField(max_length=200)
     slug = models.SlugField(max_length=200, unique=True, blank=True)
-    descripcion = models.TextField(blank=True)
+    descripcion = models.TextField()
     precio = models.DecimalField(max_digits=10, decimal_places=2)
+    categoria = models.ForeignKey(
+        Categoria, on_delete=models.SET_NULL,
+        null=True, blank=True, related_name='productos'
+    )
+    proveedor = models.ForeignKey(
+        Proveedor, on_delete=models.SET_NULL,
+        null=True, blank=True, related_name='productos'
+    )
     imagen = models.ImageField(upload_to='productos/', null=True, blank=True)
-
-    # Relaciones
-    categoria = models.ForeignKey(Categoria, on_delete=models.PROTECT, related_name='productos')
-    proveedor = models.ForeignKey(Proveedor, on_delete=models.PROTECT, related_name='productos')
-
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
 
     class Meta:
+        verbose_name = 'Producto'
+        verbose_name_plural = 'Productos'
         ordering = ['-created']
 
     def __str__(self):
         return self.nombre
 
     def save(self, *args, **kwargs):
-        """Auto-slug único si no se proporcionó."""
         if not self.slug:
-            base = slugify(self.nombre) or 'producto'
+            base = slugify(self.nombre)[:190]
             slug = base
-            i = 1
+            n = 1
             while Producto.objects.filter(slug=slug).exclude(pk=self.pk).exists():
-                i += 1
-                slug = f'{base}-{i}'
+                n += 1
+                slug = f"{base}-{n}"
             self.slug = slug
         super().save(*args, **kwargs)
